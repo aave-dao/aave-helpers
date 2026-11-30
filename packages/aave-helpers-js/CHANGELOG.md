@@ -1,5 +1,11 @@
 # @aave-dao/aave-helpers-js
 
+## 1.6.11
+
+### Patch Changes
+
+- aae7aa5: update address book to 4.79.0, which adds the LlamaGuard caps contracts on Arbitrum.
+
 ## 1.6.10
 
 ### Patch Changes
