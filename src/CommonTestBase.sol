@@ -158,7 +158,7 @@ contract CommonTestBase is Test {
     }
     if (block.chainid == ChainIds.GNOSIS) {
       if (asset == AaveV3GnosisAssets.EURe_UNDERLYING) {
-        vm.prank(0x93b7a3d164585B52f096F6eAE1EC42ee267878E1);
+        vm.prank(0x509Ad7278A2F6530Bc24590C83E93fAF8fd46E99);
         IERC20(asset).transfer(user, amount);
         return true;
       }
