@@ -1,0 +1,16 @@
+.changeset/capo-cap-parameters-event.md
+  h_5f4a69ef285bfa 1-5
+packages/aave-helpers-js/utils/eventDb.ts
+  h_5f4a69ef285bfa 4471-4486
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "41bd9a2bebb154dec54e90255b54de140aeb0de8",
+  "prompts": {},
+  "humans": {
+    "h_5f4a69ef285bfa": {
+      "author": "Prince <sinhaprince013@gmail.com>"
+    }
+  }
+}
