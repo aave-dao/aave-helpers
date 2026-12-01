@@ -4468,4 +4468,20 @@ export const eventDb: AbiEvent[] = [
     ],
     anonymous: false,
   },
+  {
+    type: 'event',
+    name: 'CapParametersUpdated',
+    inputs: [
+      { name: 'snapshotRatio', type: 'uint256', indexed: false, internalType: 'uint256' },
+      { name: 'snapshotTimestamp', type: 'uint256', indexed: false, internalType: 'uint256' },
+      { name: 'maxRatioGrowthPerSecond', type: 'uint256', indexed: false, internalType: 'uint256' },
+      {
+        name: 'maxYearlyRatioGrowthPercent',
+        type: 'uint16',
+        indexed: false,
+        internalType: 'uint16',
+      },
+    ],
+    anonymous: false,
+  },
 ];
