@@ -1,5 +1,11 @@
 # @aave-dao/aave-helpers-js
 
+## 1.6.14
+
+### Patch Changes
+
+- 9a9f7a5: update address book to 4.81.9, which adds the Aave Labs funding receiver and the Base GHO CCIP bridge.
+
 ## 1.6.13
 
 ### Patch Changes
