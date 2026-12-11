@@ -4666,4 +4666,35 @@ export const eventDb: AbiEvent[] = [
     ],
     anonymous: false,
   },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: 'address', name: 'asset', type: 'address' },
+      {
+        indexed: true,
+        internalType: 'enum ICapsRangeValidationModule.CapKind',
+        name: 'kind',
+        type: 'uint8',
+      },
+      { indexed: false, internalType: 'uint40', name: 'until', type: 'uint40' },
+    ],
+    name: 'HoldSet',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: 'address', name: 'asset', type: 'address' },
+      {
+        indexed: true,
+        internalType: 'enum ICapsRangeValidationModule.CapKind',
+        name: 'kind',
+        type: 'uint8',
+      },
+      { indexed: false, internalType: 'uint40', name: 'until', type: 'uint40' },
+      { indexed: false, internalType: 'uint64', name: 'listingCap', type: 'uint64' },
+    ],
+    name: 'OnboardingSet',
+    type: 'event',
+  },
 ];
