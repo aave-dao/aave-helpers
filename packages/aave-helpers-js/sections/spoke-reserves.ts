@@ -53,15 +53,19 @@ function renderDynamicConfigsBlock(
   const allKeys = new Set<string>([...Object.keys(before ?? {}), ...Object.keys(after ?? {})]);
   const rows: string[] = [];
   for (const key of [...allKeys].sort((a, b) => Number(a) - Number(b))) {
-    const b = before?.[key];
     const a = after?.[key];
+    // A key added by the payload is compared against the key it supersedes.
+    const prevKey = String(Number(key) - 1);
+    const baseline = before?.[key] ? undefined : (before?.[prevKey] ?? after?.[prevKey]);
+    const b = before?.[key] ?? baseline;
+    const label = baseline && a ? `key ${key} (new, vs key ${prevKey})` : `key ${key}`;
     for (const field of DYNAMIC_CONFIG_FIELDS) {
       const bv = b?.[field];
       const av = a?.[field];
-      if (String(bv) === String(av)) continue;
+      if (!baseline && String(bv) === String(av)) continue;
       const fromFmt = bv === undefined ? '*missing*' : fmtDynamicConfigField(field, bv);
       const toFmt = av === undefined ? '*missing*' : fmtDynamicConfigField(field, av);
-      rows.push(`| key ${key} | ${field} | ${fromFmt} | ${toFmt} |`);
+      rows.push(`| ${label} | ${field} | ${fromFmt} | ${toFmt} |`);
     }
   }
   if (rows.length === 0) return '';
