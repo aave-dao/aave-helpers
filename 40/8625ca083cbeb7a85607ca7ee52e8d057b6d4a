@@ -1,0 +1,22 @@
+.changeset/update-address-book-4-81-9.md
+  h_5f4a69ef285bfa 1-5
+foundry.lock
+  h_5f4a69ef285bfa 5
+lib/aave-address-book
+  h_5f4a69ef285bfa 1
+packages/aave-helpers-js/package.json
+  h_5f4a69ef285bfa 39
+pnpm-lock.yaml
+  h_5f4a69ef285bfa 36-37,69-70,1352
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "408625ca083cbeb7a85607ca7ee52e8d057b6d4a",
+  "prompts": {},
+  "humans": {
+    "h_5f4a69ef285bfa": {
+      "author": "Prince <sinhaprince013@gmail.com>"
+    }
+  }
+}
