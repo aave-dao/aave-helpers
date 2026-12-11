@@ -1,8 +1,24 @@
 import type { Log, CHAIN_ID } from '../snapshot-types';
-import type { Abi, Hex, Address } from 'viem';
-import { parseLogs, enhanceLogs, getClient } from '@aave-dao/toolbox';
+import { decodeEventLog, toEventSelector, type AbiEvent, type Hex, type Address } from 'viem';
+import { enhanceLogs, getClient } from '@aave-dao/toolbox';
 import { isKnownAddress } from '../utils/address';
 import { eventDb } from '../utils/eventDb';
+
+// One selector can be declared with different `indexed` layouts, and viem only tries the first.
+const eventsBySelector = new Map<Hex, AbiEvent[]>();
+for (const event of eventDb) {
+  const selector = toEventSelector(event);
+  eventsBySelector.set(selector, [...(eventsBySelector.get(selector) ?? []), event]);
+}
+
+function decodeLog<T extends { topics: [Hex]; data: Hex }>(log: T) {
+  for (const event of eventsBySelector.get(log.topics[0]) ?? []) {
+    try {
+      return { ...log, ...decodeEventLog({ abi: [event], ...log, strict: true }) };
+    } catch {}
+  }
+  return log;
+}
 
 export async function renderLogsSection(
   logs: Log[] | undefined,
@@ -10,14 +26,14 @@ export async function renderLogsSection(
 ): Promise<string> {
   if (!logs || !logs.length) return '';
 
-  // Map our Log format to parseLogs format (emitter -> address)
+  // Map our Log format to the toolbox log format (emitter -> address)
   const toolboxLogs = logs.map((log) => ({
     topics: log.topics as [Hex],
     data: log.data as Hex,
     address: log.emitter as Address,
   }));
 
-  const parsed = parseLogs({ logs: toolboxLogs, eventDb: eventDb as unknown as Abi });
+  const parsed = toolboxLogs.map(decodeLog);
   const client = getClient(chainId, {});
   const enhanced = await enhanceLogs(client, parsed);
 
