@@ -1,5 +1,11 @@
 # @aave-dao/aave-helpers-js
 
+## 1.6.16
+
+### Patch Changes
+
+- 8bd1a6c: V4 diff: a dynamic config key added by a payload is compared against the previous key instead of showing `*missing*` on the before side.
+
 ## 1.6.15
 
 ### Patch Changes
