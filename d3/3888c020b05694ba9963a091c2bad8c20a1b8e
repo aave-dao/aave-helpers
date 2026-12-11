@@ -1,0 +1,23 @@
+packages/aave-helpers-js/utils/eventDb.ts
+  s_b7d434fad8115f::t_c755b1eee0c8ce 4863-5009
+packages/aave-helpers-js/__tests__/protocol-diff.spec.ts
+  s_b7d434fad8115f::t_c755b1eee0c8ce 2529-2552
+.changeset/op-bridge-weth-onboarding-events.md
+  s_b7d434fad8115f::t_c755b1eee0c8ce 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d33888c020b05694ba9963a091c2bad8c20a1b8e",
+  "prompts": {},
+  "sessions": {
+    "s_b7d434fad8115f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f441417f-3918-4e3b-9b16-a2fcc0c0de1e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}
