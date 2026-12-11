@@ -313,6 +313,80 @@ describe('diffV4Snapshots', () => {
     expect(md).toContain('WETH');
   });
 
+  // AAPLc (reserveId 0) on the Base Mag-7 Spoke, aave-dao/aave-proposals-v3#1279
+  it('compares a new dynamic config key against the previous key', async () => {
+    const key0 = { collateralFactor: 7800, maxLiquidationBonus: 10550, liquidationFee: 1000 };
+    const key1 = { collateralFactor: 6500, maxLiquidationBonus: 10550, liquidationFee: 1000 };
+    const before = makeSnapshot();
+    before.spokeReserves[SPOKE_ADDR]['0'] = {
+      ...before.spokeReserves[SPOKE_ADDR]['0'],
+      dynamicConfigKey: 0,
+      ...key0,
+      dynamicConfigs: { '0': key0 },
+    };
+    const after = makeSnapshot();
+    after.spokeReserves[SPOKE_ADDR]['0'] = {
+      ...after.spokeReserves[SPOKE_ADDR]['0'],
+      dynamicConfigKey: 1,
+      ...key1,
+      dynamicConfigs: { '0': key0, '1': key1 },
+    };
+
+    const md = await diffV4Snapshots(before, after);
+    expect(md).not.toContain('*missing*');
+    expect(md).toContain(
+      '| key 1 (new, vs key 0) | collateralFactor | 78.00 % [7800] | 65.00 % [6500] |'
+    );
+    expect(md).toContain(
+      '| key 1 (new, vs key 0) | maxLiquidationBonus | 5.50 % [10550] | 5.50 % [10550] |'
+    );
+    expect(md).toContain(
+      '| key 1 (new, vs key 0) | liquidationFee | 10.00 % [1000] | 10.00 % [1000] |'
+    );
+    expect(md).not.toContain('| key 0 |');
+  });
+
+  it('compares each of several new dynamic config keys against its predecessor', async () => {
+    const key0 = { collateralFactor: 7800, maxLiquidationBonus: 10550, liquidationFee: 1000 };
+    const key1 = { collateralFactor: 7000, maxLiquidationBonus: 10550, liquidationFee: 1000 };
+    const key2 = { collateralFactor: 6500, maxLiquidationBonus: 10600, liquidationFee: 1000 };
+    const before = makeSnapshot();
+    before.spokeReserves[SPOKE_ADDR]['0'] = {
+      ...before.spokeReserves[SPOKE_ADDR]['0'],
+      dynamicConfigs: { '0': key0 },
+    };
+    const after = makeSnapshot();
+    after.spokeReserves[SPOKE_ADDR]['0'] = {
+      ...after.spokeReserves[SPOKE_ADDR]['0'],
+      dynamicConfigs: { '0': key0, '1': key1, '2': key2 },
+    };
+
+    const md = await diffV4Snapshots(before, after);
+    expect(md).toContain(
+      '| key 1 (new, vs key 0) | collateralFactor | 78.00 % [7800] | 70.00 % [7000] |'
+    );
+    expect(md).toContain(
+      '| key 2 (new, vs key 1) | collateralFactor | 70.00 % [7000] | 65.00 % [6500] |'
+    );
+    expect(md).toContain(
+      '| key 2 (new, vs key 1) | maxLiquidationBonus | 5.50 % [10550] | 6.00 % [10600] |'
+    );
+  });
+
+  it('keeps *missing* for key 0 of a new reserve, which has no previous key', async () => {
+    const before = makeSnapshot();
+    const after = makeSnapshot();
+    after.spokeReserves[SPOKE_ADDR]['1'] = {
+      ...after.spokeReserves[SPOKE_ADDR]['0'],
+      dynamicConfigs: {
+        '0': { collateralFactor: 6000, maxLiquidationBonus: 10550, liquidationFee: 1000 },
+      },
+    };
+
+    const md = await diffV4Snapshots(before, after);
+    expect(md).toContain('| key 0 | collateralFactor | *missing* | 60.00 % [6000] |');
+  });
+
   it('detects hub asset changes', async () => {
     const before = makeSnapshot();
     const after = makeSnapshot();
