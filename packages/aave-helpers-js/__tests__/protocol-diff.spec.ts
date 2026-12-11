@@ -2526,3 +2526,27 @@ describe('renderLogsSection - OP Stack bridge, WETH and caps onboarding events',
     );
   });
 });
+
+// Ethereum CrossChainController allowing a Polygon receiver bridge adapter, tx 0x501169dd977ec029b9daf407702b8befb56fe5121ed6a61331b6aacb4bf296e8
+const CCC_RECEIVER_ADAPTER_LOGS = [
+  {
+    emitter: '0xEd42a7D8559a463722Ca4beD50E0Cc05a386b0e1',
+    topics: [
+      '0x537ae69afd3600f30d8c662539017cc022c73b04db804445c9eaae801c2f4a83',
+      '0x00000000000000000000000001dcb90cf13b82cde4a0bacc655585a83af3ccc1',
+      '0x0000000000000000000000000000000000000000000000000000000000000001',
+      '0x0000000000000000000000000000000000000000000000000000000000000089',
+    ],
+    data: '0x',
+  },
+];
+
+describe('renderLogsSection - CrossChainController events', () => {
+  it('decodes ReceiverBridgeAdaptersUpdated', async () => {
+    const result = await renderLogsSection(CCC_RECEIVER_ADAPTER_LOGS, CHAIN_ID.MAINNET);
+    expect(result).not.toContain('topics:');
+    expect(result).toContain(
+      '| 0 | ReceiverBridgeAdaptersUpdated(bridgeAdapter: 0x01dcb90Cf13b82Cde4A0BAcC655585a83Af3cCC1, allowed: true, chainId: 137) |'
+    );
+  });
+});

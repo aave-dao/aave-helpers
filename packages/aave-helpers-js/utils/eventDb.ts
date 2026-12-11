@@ -4860,4 +4860,151 @@ export const eventDb: AbiEvent[] = [
     name: 'OnboardingSet',
     type: 'event',
   },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: 'address', name: 'chainlinkEmergencyOracle', type: 'address' },
+    ],
+    name: 'CLEmergencyOracleUpdated',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: false, internalType: 'uint8', name: 'newConfirmations', type: 'uint8' },
+      { indexed: true, internalType: 'uint256', name: 'chainId', type: 'uint256' },
+    ],
+    name: 'ConfirmationsUpdated',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [{ indexed: false, internalType: 'uint256', name: 'emergencyCount', type: 'uint256' }],
+    name: 'EmergencySolved',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: false, internalType: 'bytes32', name: 'envelopeId', type: 'bytes32' },
+      {
+        components: [
+          { internalType: 'uint256', name: 'nonce', type: 'uint256' },
+          { internalType: 'address', name: 'origin', type: 'address' },
+          { internalType: 'address', name: 'destination', type: 'address' },
+          { internalType: 'uint256', name: 'originChainId', type: 'uint256' },
+          { internalType: 'uint256', name: 'destinationChainId', type: 'uint256' },
+          { internalType: 'bytes', name: 'message', type: 'bytes' },
+        ],
+        indexed: false,
+        internalType: 'struct Envelope',
+        name: 'envelope',
+        type: 'tuple',
+      },
+      { indexed: false, internalType: 'bool', name: 'isDelivered', type: 'bool' },
+    ],
+    name: 'EnvelopeDeliveryAttempted',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: 'bytes32', name: 'envelopeId', type: 'bytes32' },
+      {
+        components: [
+          { internalType: 'uint256', name: 'nonce', type: 'uint256' },
+          { internalType: 'address', name: 'origin', type: 'address' },
+          { internalType: 'address', name: 'destination', type: 'address' },
+          { internalType: 'uint256', name: 'originChainId', type: 'uint256' },
+          { internalType: 'uint256', name: 'destinationChainId', type: 'uint256' },
+          { internalType: 'bytes', name: 'message', type: 'bytes' },
+        ],
+        indexed: false,
+        internalType: 'struct Envelope',
+        name: 'envelope',
+        type: 'tuple',
+      },
+    ],
+    name: 'EnvelopeRegistered',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: false, internalType: 'uint256', name: 'invalidTimestamp', type: 'uint256' },
+      { indexed: true, internalType: 'uint256', name: 'chainId', type: 'uint256' },
+    ],
+    name: 'NewInvalidation',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: 'uint256', name: 'chainId', type: 'uint256' },
+      { indexed: false, internalType: 'uint256', name: 'optimalBandwidth', type: 'uint256' },
+    ],
+    name: 'OptimalBandwidthUpdated',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: 'address', name: 'bridgeAdapter', type: 'address' },
+      { indexed: true, internalType: 'bool', name: 'allowed', type: 'bool' },
+      { indexed: true, internalType: 'uint256', name: 'chainId', type: 'uint256' },
+    ],
+    name: 'ReceiverBridgeAdaptersUpdated',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: 'address', name: 'sender', type: 'address' },
+      { indexed: true, internalType: 'bool', name: 'isApproved', type: 'bool' },
+    ],
+    name: 'SenderUpdated',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: false, internalType: 'bytes32', name: 'transactionId', type: 'bytes32' },
+      { indexed: true, internalType: 'bytes32', name: 'envelopeId', type: 'bytes32' },
+      { indexed: false, internalType: 'bytes', name: 'encodedTransaction', type: 'bytes' },
+      { indexed: false, internalType: 'uint256', name: 'destinationChainId', type: 'uint256' },
+      { indexed: true, internalType: 'address', name: 'bridgeAdapter', type: 'address' },
+      {
+        indexed: false,
+        internalType: 'address',
+        name: 'destinationBridgeAdapter',
+        type: 'address',
+      },
+      { indexed: true, internalType: 'bool', name: 'adapterSuccessful', type: 'bool' },
+      { indexed: false, internalType: 'bytes', name: 'returnData', type: 'bytes' },
+    ],
+    name: 'TransactionForwardingAttempted',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: false, internalType: 'bytes32', name: 'transactionId', type: 'bytes32' },
+      { indexed: true, internalType: 'bytes32', name: 'envelopeId', type: 'bytes32' },
+      { indexed: true, internalType: 'uint256', name: 'originChainId', type: 'uint256' },
+      {
+        components: [
+          { internalType: 'uint256', name: 'nonce', type: 'uint256' },
+          { internalType: 'bytes', name: 'encodedEnvelope', type: 'bytes' },
+        ],
+        indexed: false,
+        internalType: 'struct Transaction',
+        name: 'transaction',
+        type: 'tuple',
+      },
+      { indexed: true, internalType: 'address', name: 'bridgeAdapter', type: 'address' },
+      { indexed: false, internalType: 'uint8', name: 'confirmations', type: 'uint8' },
+    ],
+    name: 'TransactionReceived',
+    type: 'event',
+  },
 ];
