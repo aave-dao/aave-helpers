@@ -1,5 +1,11 @@
 # @aave-dao/aave-helpers-js
 
+## 1.6.17
+
+### Patch Changes
+
+- 0d1018d: Add Governance v3 VotingMachine event (GasLimitUpdated) to eventDb
+
 ## 1.6.16
 
 ### Patch Changes
