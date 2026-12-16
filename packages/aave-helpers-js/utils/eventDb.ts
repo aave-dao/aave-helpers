@@ -5007,4 +5007,10 @@ export const eventDb: AbiEvent[] = [
     name: 'TransactionReceived',
     type: 'event',
   },
+  {
+    anonymous: false,
+    inputs: [{ indexed: true, internalType: 'uint256', name: 'gasLimit', type: 'uint256' }],
+    name: 'GasLimitUpdated',
+    type: 'event',
+  },
 ];
