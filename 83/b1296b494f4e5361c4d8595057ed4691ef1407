@@ -1,0 +1,35 @@
+.changeset/tempo-v4-support.md
+  s_01e2846b334792::t_414179d8e2cd1e 1-5
+foundry.lock
+  s_01e2846b334792::t_cd974aa2208a08 4-5
+foundry.toml
+  s_01e2846b334792::t_cf61f998740a58 65
+lib/aave-address-book
+  s_01e2846b334792::t_06a7dc2a2f6e5b 1
+packages/aave-helpers-js/package.json
+  s_01e2846b334792::t_43b51bf51a368a 40
+src/CommonTestBase.sol
+  s_01e2846b334792::t_6ec45da7d68381 44-51,77-78,218-234,238-241
+src/v4-config-engine/AaveV4PayloadTempo.sol
+  s_01e2846b334792::t_04678bdc943086 1-11
+src/v4-protocol-test/ProtocolV4TestBaseTempo.sol
+  s_01e2846b334792::t_923f968b482b8d 1-41
+tests/CommonTestBase.t.sol
+  s_01e2846b334792::t_61d19376cbfe9a 10,117-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "83b1296b494f4e5361c4d8595057ed4691ef1407",
+  "prompts": {},
+  "sessions": {
+    "s_01e2846b334792": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "edb07ebc-7716-4352-8aff-e47cf1f1d53d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}
