@@ -7,6 +7,7 @@ import {CommonTestBase} from '../src/CommonTestBase.sol';
 import {AaveV2EthereumAssets} from 'aave-address-book/AaveV2Ethereum.sol';
 import {AaveV3GnosisAssets} from 'aave-address-book/AaveV3Gnosis.sol';
 import {AaveV4BaseAssets} from 'aave-address-book/AaveV4Base.sol';
+import {AaveV4TempoAssets} from 'aave-address-book/AaveV4Tempo.sol';
 import {IB20} from '../src/interfaces/IB20.sol';
 import {IB20Factory} from '../src/interfaces/IB20Factory.sol';
 
@@ -111,5 +112,64 @@ contract CommonTestBaseBaseTest is CommonTestBase {
 
   function dealExternal(address asset, address user, uint256 amount) external {
     deal2(asset, user, amount);
+  }
+}
+
+/**
+ * @dev Runs on forge's Tempo EVM, which executes the TIP-20 precompiles.
+ * forge-config: default.networks.network = "tempo"
+ */
+contract CommonTestBaseTempoTest is CommonTestBase {
+  function setUp() public {
+    vm.createSelectFork('tempo', 54277000);
+  }
+
+  function test_deal2_tip20_setsBalanceAndTotalSupply() public {
+    address[2] memory assets = [
+      AaveV4TempoAssets.cbBTC_UNDERLYING,
+      AaveV4TempoAssets.OUSD_UNDERLYING
+    ];
+    address user = makeAddr('user');
+    for (uint256 i; i < assets.length; ++i) {
+      assertTrue(_isTIP20(assets[i]));
+      uint256 totalSupplyBefore = IERC20(assets[i]).totalSupply();
+
+      deal2({asset: assets[i], user: user, amount: 1000e6});
+      assertEq(IERC20(assets[i]).balanceOf(user), 1000e6);
+      assertEq(IERC20(assets[i]).totalSupply(), totalSupplyBefore + 1000e6);
+
+      deal2({asset: assets[i], user: user, amount: 400e6});
+      assertEq(IERC20(assets[i]).balanceOf(user), 400e6);
+      assertEq(IERC20(assets[i]).totalSupply(), totalSupplyBefore + 400e6);
+    }
+  }
+
+  function test_deal2_tip20_balanceIsTransferable() public {
+    address user = makeAddr('user');
+    address receiver = makeAddr('receiver');
+    deal2({asset: AaveV4TempoAssets.OUSD_UNDERLYING, user: user, amount: 1000e6});
+
+    vm.prank(user);
+    IERC20(AaveV4TempoAssets.OUSD_UNDERLYING).transfer(receiver, 600e6);
+    assertEq(IERC20(AaveV4TempoAssets.OUSD_UNDERLYING).balanceOf(user), 400e6);
+    assertEq(IERC20(AaveV4TempoAssets.OUSD_UNDERLYING).balanceOf(receiver), 600e6);
+  }
+
+  function test_deal2_tip20_maintainsCurrentCaller() public {
+    address user = makeAddr('user');
+    vm.startPrank(user);
+    deal2({asset: AaveV4TempoAssets.OUSD_UNDERLYING, user: user, amount: 1000e6});
+    (, address caller, ) = vm.readCallers();
+    assertEq(caller, user);
+    vm.stopPrank();
+  }
+
+  function test_isTIP20_isFalseForContracts() public view {
+    assertFalse(_isTIP20(address(this)));
+    assertFalse(_isTIP20(address(0)));
+  }
+
+  function test_maxPayloadGas() public view {
+    assertEq(_getMaxPayloadGas(), 30_000_000);
   }
 }
