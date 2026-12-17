@@ -1,8 +1,8 @@
 {
   "lib/aave-address-book": {
     "branch": {
-      "name": "main",
-      "rev": "d1a04edd0cc724494651bda7b43ce0ee9a036e26"
+      "name": "feat/tempo-v4",
+      "rev": "efcd5755b6940f227e0cf3d29ce985b85f6b475e"
     }
   },
   "lib/forge-std": {
