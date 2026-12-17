@@ -1,5 +1,11 @@
 # @aave-dao/aave-helpers-js
 
+## 1.6.18
+
+### Patch Changes
+
+- 4010f83: update address book to 5.2.0, which adds the LlamaGuard caps contracts on Ethereum.
+
 ## 1.6.17
 
 ### Patch Changes
