@@ -1,0 +1,23 @@
+.changeset/v4-diff-new-dynamic-config-key.md
+  s_d70d5b4c87fa92::t_9fc5c2c79e54eb 1-5
+packages/aave-helpers-js/__tests__/protocol-diff-v4.spec.ts
+  s_d70d5b4c87fa92::t_d71c99810510a9 316-389
+packages/aave-helpers-js/sections/spoke-reserves.ts
+  s_d70d5b4c87fa92::t_30983b52deca59 57-61,65,68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fd95a422689944370046311ffb2926720f9049ee",
+  "prompts": {},
+  "sessions": {
+    "s_d70d5b4c87fa92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6243bb8d-4a4b-4683-bb6d-c25e799441ad",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}

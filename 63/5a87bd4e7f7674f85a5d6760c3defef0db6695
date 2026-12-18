@@ -1,0 +1,14 @@
+src/CommonTestBase.sol
+  h_5f4a69ef285bfa 161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "635a87bd4e7f7674f85a5d6760c3defef0db6695",
+  "prompts": {},
+  "humans": {
+    "h_5f4a69ef285bfa": {
+      "author": "Prince <sinhaprince013@gmail.com>"
+    }
+  }
+}

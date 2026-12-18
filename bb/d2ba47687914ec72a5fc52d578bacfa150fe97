@@ -1,0 +1,27 @@
+packages/aave-helpers-js/__tests__/protocol-diff.spec.ts
+  s_b7d434fad8115f::t_aac73cfae93bfa 2353-2448,2450-2470,2495-2499,2503-2507,2511-2515,2519-2523,2527-2528
+  s_b7d434fad8115f::t_85fa8b197e612d 2449,2471-2494,2500-2502,2508-2510,2516-2518,2524-2526
+packages/aave-helpers-js/utils/eventDb.ts
+  s_b7d434fad8115f::t_85fa8b197e612d 4669-4862
+.changeset/op-bridge-weth-onboarding-events.md
+  s_b7d434fad8115f::t_85fa8b197e612d 1-5
+packages/aave-helpers-js/sections/logs.ts
+  s_b7d434fad8115f::t_4f83006eb83221 2-3,7-13,15-22,36
+  s_b7d434fad8115f::t_4f2e5b6432f0f2 14,29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bbd2ba47687914ec72a5fc52d578bacfa150fe97",
+  "prompts": {},
+  "sessions": {
+    "s_b7d434fad8115f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f441417f-3918-4e3b-9b16-a2fcc0c0de1e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+.changeset/voting-machine-gas-limit-event.md
+  s_b2bced99e14b1e::t_8836a9db954205 1-5
+packages/aave-helpers-js/utils/eventDb.ts
+  s_b2bced99e14b1e::t_0c10cba38db2f6 5010-5015
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "11284e5fb6bc933e4bc02e3b3320ce6f1ea71ad1",
+  "prompts": {},
+  "sessions": {
+    "s_b2bced99e14b1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31a12d45-3d4d-4d3f-acdb-1f308b44f4b2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}
