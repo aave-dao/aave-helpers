@@ -1,0 +1,23 @@
+packages/aave-helpers-js/utils/eventDb.ts
+  s_bfd4e43071a5a4::t_5f3c7c18d61b0a 5016-5108
+.changeset/sgho-events.md
+  s_bfd4e43071a5a4::t_c94d57850de380 1-5
+packages/aave-helpers-js/__tests__/protocol-diff.spec.ts
+  s_bfd4e43071a5a4::t_c32f956ca9a4c9 2553-2828
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "801d0abbb4c19d014319a54908fbf9e9ba6d2463",
+  "prompts": {},
+  "sessions": {
+    "s_bfd4e43071a5a4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ebc5f81-4c6a-4aca-91c2-5486ed59b4e9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Alexandru Niculae <43644109+avniculae@users.noreply.github.com>"
+    }
+  }
+}
