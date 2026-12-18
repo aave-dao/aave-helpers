@@ -5013,4 +5013,97 @@ export const eventDb: AbiEvent[] = [
     name: 'GasLimitUpdated',
     type: 'event',
   },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: false, internalType: 'uint256', name: 'timestamp', type: 'uint256' },
+      { indexed: false, internalType: 'uint256', name: 'currentRate', type: 'uint256' },
+    ],
+    name: 'ExchangeRateUpdated',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [{ indexed: false, internalType: 'uint256', name: 'newSupplyCap', type: 'uint256' }],
+    name: 'SupplyCapUpdated',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [{ indexed: false, internalType: 'uint256', name: 'newRate', type: 'uint256' }],
+    name: 'TargetRateUpdated',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: false, internalType: 'uint256', name: 'rate', type: 'uint256' },
+      { indexed: false, internalType: 'uint256', name: 'effectiveAt', type: 'uint256' },
+    ],
+    name: 'PendingTargetRateCancelled',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: false, internalType: 'uint256', name: 'newRate', type: 'uint256' },
+      { indexed: false, internalType: 'uint256', name: 'effectiveAt', type: 'uint256' },
+    ],
+    name: 'TargetRateScheduled',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: false, internalType: 'uint256', name: 'yieldIndex', type: 'uint256' },
+      { indexed: false, internalType: 'uint256', name: 'targetRate', type: 'uint256' },
+      { indexed: false, internalType: 'uint256', name: 'timestamp', type: 'uint256' },
+    ],
+    name: 'YieldUpdated',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: 'address', name: 'caller', type: 'address' },
+      { indexed: false, internalType: 'uint256', name: 'maxFundingAmount', type: 'uint256' },
+    ],
+    name: 'MaxFundingAmountUpdated',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: 'address', name: 'caller', type: 'address' },
+      { indexed: true, internalType: 'address', name: 'source', type: 'address' },
+      { indexed: false, internalType: 'uint256', name: 'ghoAmount', type: 'uint256' },
+    ],
+    name: 'SGhoFunded',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: 'address', name: 'caller', type: 'address' },
+      { indexed: false, internalType: 'uint256', name: 'supplyCap', type: 'uint256' },
+    ],
+    name: 'SupplyCapUpdated',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [{ indexed: true, internalType: 'address', name: 'caller', type: 'address' }],
+    name: 'TargetRateCancelled',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, internalType: 'address', name: 'caller', type: 'address' },
+      { indexed: false, internalType: 'uint16', name: 'targetRate', type: 'uint16' },
+      { indexed: false, internalType: 'uint40', name: 'effectiveAt', type: 'uint40' },
+    ],
+    name: 'TargetRateScheduled',
+    type: 'event',
+  },
 ];
