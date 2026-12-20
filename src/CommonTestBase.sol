@@ -41,9 +41,6 @@ contract CommonTestBase is Test {
   // Coinbase supply manager, MINT_ROLE holder of the Coinbase equity B20s
   address public constant B20_SUPPLY_MANAGER = 0xD1Ca4dAcdf3231011D175351f1f02D15C7c5664C;
 
-  // Literal until the pinned solidity-utils has ChainIds.TEMPO
-  uint256 internal constant TEMPO_CHAIN_ID = 4217;
-
   // TIP-20 tokens are precompiles at 0x20C0 followed by ten zero bytes and an 8 byte id
   uint96 internal constant TIP20_ADDRESS_PREFIX = 0x20C000000000000000000000;
   uint256 internal constant TIP20_TOTAL_SUPPLY_SLOT = 8;
@@ -75,7 +72,7 @@ contract CommonTestBase is Test {
       block.chainid == ChainIds.MANTLE ||
       block.chainid == ChainIds.MONAD ||
       block.chainid == ChainIds.MEGAETH ||
-      block.chainid == TEMPO_CHAIN_ID
+      block.chainid == ChainIds.TEMPO
     ) return 30_000_000;
     return 16_777_216;
   }
@@ -215,7 +212,7 @@ contract CommonTestBase is Test {
         return true;
       }
     }
-    if (block.chainid == TEMPO_CHAIN_ID) {
+    if (block.chainid == ChainIds.TEMPO) {
       // `deal` finds no balance slot on a TIP-20 precompile, so the balance and the total supply are
       // written at their fixed slots.
       if (_isTIP20(asset)) {
