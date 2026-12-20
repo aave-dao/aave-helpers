@@ -33,8 +33,8 @@ importers:
   packages/aave-helpers-js:
     dependencies:
       '@aave-dao/aave-address-book':
-        specifier: ^4.81.9
-        version: 4.81.9(viem@2.58.14(typescript@5.9.3)(zod@4.3.6))
+        specifier: ^5.2.0
+        version: 5.2.0(viem@2.58.14(typescript@5.9.3)(zod@4.3.6))
       '@aave-dao/toolbox':
         specifier: ^0.10.0
         version: 0.10.0(prettier-plugin-solidity@1.4.3(prettier@3.5.3))(prettier@3.5.3)(viem@2.58.14(typescript@5.9.3)(zod@4.3.6))
@@ -66,8 +66,8 @@ importers:
 
 packages:
 
-  '@aave-dao/aave-address-book@4.81.9':
-    resolution: {integrity: sha512-zzp3OcdDQx2X043UbTnFLFHutGDl4VgPsxDnOKt/yXUl4HaEiqp/BHwRQ6hp5p6lx20rUYEFs6So36/BN2smsA==}
+  '@aave-dao/aave-address-book@5.2.0':
+    resolution: {integrity: sha512-PTeR7QWGru53kt+D4uPiHx3cDeRaRRuMiXYj6heaInmh/i2tCv+OboRleSkxeUqt2QD0kDlv3q8/HZ9wX2tUmg==}
     peerDependencies:
       viem: ^2.23.5
 
@@ -1358,7 +1358,7 @@ packages:
 
 snapshots:
 
-  '@aave-dao/aave-address-book@4.81.9(viem@2.58.14(typescript@5.9.3)(zod@4.3.6))':
+  '@aave-dao/aave-address-book@5.2.0(viem@2.58.14(typescript@5.9.3)(zod@4.3.6))':
     dependencies:
       viem: 2.58.14(typescript@5.9.3)(zod@4.3.6)
 
