@@ -1,0 +1,27 @@
+packages/aave-helpers-js/CHANGELOG.md
+  s_01e2846b334792::t_4f2f89f3ad869c 3-14
+packages/aave-helpers-js/__tests__/protocol-diff.spec.ts
+  s_01e2846b334792::t_704ec9376b267d 2553-2828
+packages/aave-helpers-js/package.json
+  s_01e2846b334792::t_036a1770c1b663 3,39
+packages/aave-helpers-js/utils/eventDb.ts
+  s_01e2846b334792::t_aefd210d445868 5016-5108
+pnpm-lock.yaml
+  s_01e2846b334792::t_98f419bdd0c020 36-37,69-70,1361
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a72cbcaa4f0a1f2d98b515641cc35aacacd72803",
+  "prompts": {},
+  "sessions": {
+    "s_01e2846b334792": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "edb07ebc-7716-4352-8aff-e47cf1f1d53d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}
