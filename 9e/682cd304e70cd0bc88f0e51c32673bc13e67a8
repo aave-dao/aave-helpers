@@ -1,0 +1,21 @@
+foundry.lock
+  s_01e2846b334792::t_ebef4b7744d34b 4-5
+lib/aave-address-book
+  s_01e2846b334792::t_28ab122e0114ab 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9e682cd304e70cd0bc88f0e51c32673bc13e67a8",
+  "prompts": {},
+  "sessions": {
+    "s_01e2846b334792": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "edb07ebc-7716-4352-8aff-e47cf1f1d53d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}
