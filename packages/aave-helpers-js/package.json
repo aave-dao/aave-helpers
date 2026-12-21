@@ -1,6 +1,6 @@
 {
   "name": "@aave-dao/aave-helpers-js",
-  "version": "1.6.19",
+  "version": "1.6.20",
   "license": "MIT",
   "type": "module",
   "exports": {
