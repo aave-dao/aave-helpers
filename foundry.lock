@@ -2,7 +2,7 @@
   "lib/aave-address-book": {
     "branch": {
       "name": "main",
-      "rev": "89d5fe0c7ab8775376bc1634163264185effa30a"
+      "rev": "3445adc95aa890d93dc8f194fea91fe926e6e325"
     }
   },
   "lib/forge-std": {

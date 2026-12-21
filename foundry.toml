@@ -62,4 +62,5 @@ mantle = "${RPC_MANTLE}"
 monad = "${RPC_MONAD}"
 ink = "${RPC_INK}"
 arc = "${RPC_ARC}"
+tempo = "${RPC_TEMPO}"
 # See more config options https://github.com/gakonst/foundry/tree/master/config

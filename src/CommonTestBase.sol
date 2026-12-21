@@ -41,6 +41,11 @@ contract CommonTestBase is Test {
   // Coinbase supply manager, MINT_ROLE holder of the Coinbase equity B20s
   address public constant B20_SUPPLY_MANAGER = 0xD1Ca4dAcdf3231011D175351f1f02D15C7c5664C;
 
+  // TIP-20 tokens are precompiles at 0x20C0 followed by ten zero bytes and an 8 byte id
+  uint96 internal constant TIP20_ADDRESS_PREFIX = 0x20C000000000000000000000;
+  uint256 internal constant TIP20_TOTAL_SUPPLY_SLOT = 8;
+  uint256 internal constant TIP20_BALANCES_SLOT = 9;
+
   function executePayload(Vm vm, address payload) internal virtual {
     GovV3Helpers.executePayload(vm, payload);
   }
@@ -66,7 +71,8 @@ contract CommonTestBase is Test {
     if (
       block.chainid == ChainIds.MANTLE ||
       block.chainid == ChainIds.MONAD ||
-      block.chainid == ChainIds.MEGAETH
+      block.chainid == ChainIds.MEGAETH ||
+      block.chainid == ChainIds.TEMPO
     ) return 30_000_000;
     return 16_777_216;
   }
@@ -206,7 +212,28 @@ contract CommonTestBase is Test {
         return true;
       }
     }
+    if (block.chainid == ChainIds.TEMPO) {
+      // `deal` finds no balance slot on a TIP-20 precompile, so the balance and the total supply are
+      // written at their fixed slots.
+      if (_isTIP20(asset)) {
+        bytes32 balanceSlot = keccak256(abi.encode(user, TIP20_BALANCES_SLOT));
+        bytes32 totalSupplySlot = bytes32(TIP20_TOTAL_SUPPLY_SLOT);
+        uint256 balance = uint256(vm.load(asset, balanceSlot));
+        uint256 totalSupply = uint256(vm.load(asset, totalSupplySlot));
+        vm.store({target: asset, slot: balanceSlot, value: bytes32(amount)});
+        vm.store({
+          target: asset,
+          slot: totalSupplySlot,
+          value: bytes32(totalSupply - balance + amount)
+        });
+        return true;
+      }
+    }
     return false;
+  }
+
+  function _isTIP20(address asset) internal pure returns (bool) {
+    return uint96(uint160(asset) >> 64) == TIP20_ADDRESS_PREFIX;
   }
 
   /**
